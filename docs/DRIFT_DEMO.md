@@ -10,7 +10,7 @@ Prove the durable loop:
 
 ## Persistent lab resources
 
-- Terraform state bucket: `chatgpt-aws-tfstate-063884340510`
+- Terraform state bucket: `chatgpt-aws-tfstate-111122223333`
 - GitHub OIDC role: `github-actions-chatgpt-aws-lab`
 - Managed SSM parameter: `/chatgpt-aws/drift-demo`
 - Region: `ap-southeast-1`

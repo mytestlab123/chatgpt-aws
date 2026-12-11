@@ -130,7 +130,7 @@ successfully started the state machine from GitHub Actions.
 
 Verified GitHub execution:
 
-`arn:aws:states:ap-southeast-1:063884340510:execution:chatgpt-aws-sfn-sqs-smoke:gh-34687707682-3`
+`arn:aws:states:ap-southeast-1:111122223333:execution:chatgpt-aws-sfn-sqs-smoke:gh-34687707682-3`
 
 Final status:
 
@@ -182,7 +182,7 @@ which denies only:
 {
   "Effect": "Deny",
   "Action": "states:StartExecution",
-  "Resource": "arn:aws:states:ap-southeast-1:063884340510:stateMachine:chatgpt-aws-sfn-sqs-smoke",
+  "Resource": "arn:aws:states:ap-southeast-1:111122223333:stateMachine:chatgpt-aws-sfn-sqs-smoke",
   "Condition": {
     "Bool": {
       "aws:ViaAWSMCPService": "true"

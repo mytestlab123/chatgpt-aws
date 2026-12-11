@@ -16,15 +16,15 @@ It is written so another ChatGPT session can continue useful AWS work without re
 
 Verified through live GitHub/AWS APIs on 2026-09-12:
 
-- AWS account: `063884340510`
-- AWS Core caller: `arn:aws:iam::063884340510:user/devsecops`
+- AWS account: `111122223333`
+- AWS Core caller: `arn:aws:iam::111122223333:user/devsecops`
 - Main lab region: `ap-southeast-1`
-- GitHub Actions OIDC provider: `arn:aws:iam::063884340510:oidc-provider/token.actions.githubusercontent.com`
+- GitHub Actions OIDC provider: `arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com`
 - Primary repo: `mytestlab123/chatgpt-aws` — **private, active**
 - `mytestlab123/lab1_agent` — **public, active, independent**; do not use it as an execution dependency for this repo
-- Primary repo-specific OIDC role: `arn:aws:iam::063884340510:role/github-actions-chatgpt-aws-lab`
-- Dedicated CodeBuild OIDC role: `arn:aws:iam::063884340510:role/github-actions-chatgpt-aws-codebuild-lab`
-- Primary Terraform state bucket: `chatgpt-aws-tfstate-063884340510`
+- Primary repo-specific OIDC role: `arn:aws:iam::111122223333:role/github-actions-chatgpt-aws-lab`
+- Dedicated CodeBuild OIDC role: `arn:aws:iam::111122223333:role/github-actions-chatgpt-aws-codebuild-lab`
+- Primary Terraform state bucket: `chatgpt-aws-tfstate-111122223333`
 - Persistent drift-demo resource: SSM parameter `/chatgpt-aws/drift-demo`
 - Persistent automation/CI-CD lab resources: private ECR/S3, Lambda, DynamoDB, EventBridge, CloudWatch Logs, and Lambda IAM role documented in `docs/AUTOMATION_CICD_LAB.md`
 - Dedicated OIDC/MCP CodeBuild resources documented in `docs/OIDC_MCP_CODEBUILD_LAB.md`
@@ -102,7 +102,7 @@ Repository: `amitkarpe/assignment-cicd`
 
 Repository: `mytestlab123/chatgpt-aws`
 
-- Terraform state bucket: `chatgpt-aws-tfstate-063884340510`.
+- Terraform state bucket: `chatgpt-aws-tfstate-111122223333`.
 - Repo-specific OIDC role: `github-actions-chatgpt-aws-lab`.
 - Terraform resource: `/chatgpt-aws/drift-demo` = `desired-v1`.
 - PR #6 plan: `1 to add, 0 to change, 0 to destroy`.
@@ -190,7 +190,7 @@ AWS-managed MCP calls carry context that can distinguish MCP-originated requests
 A narrow explicit deny blocks only:
 
 - action: `s3:DeleteObject`;
-- resource: `s3://chatgpt-aws-automation-063884340510/mcp-guard/protected.txt`;
+- resource: `s3://chatgpt-aws-automation-111122223333/mcp-guard/protected.txt`;
 - condition: `aws:ViaAWSMCPService = true`.
 
 Results:
@@ -204,7 +204,7 @@ Results:
 A second narrow explicit deny blocks only:
 
 - action: `codebuild:StartBuild`;
-- resource: `arn:aws:codebuild:ap-southeast-1:063884340510:project/chatgpt-aws-oidc-mcp-smoke`;
+- resource: `arn:aws:codebuild:ap-southeast-1:111122223333:project/chatgpt-aws-oidc-mcp-smoke`;
 - condition: `aws:ViaAWSMCPService = true`.
 
 Dedicated GitHub OIDC role:

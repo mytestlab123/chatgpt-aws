@@ -29,7 +29,7 @@ CloudWatch Logs retains Lambda logs for one day. Smoke-test DynamoDB items have 
 
 Persistent resources:
 
-- private S3 bucket `chatgpt-aws-automation-063884340510`;
+- private S3 bucket `chatgpt-aws-automation-111122223333`;
 - Lambda `chatgpt-aws-automation-recorder`;
 - DynamoDB table `chatgpt-aws-automation-events` using PAY_PER_REQUEST;
 - EventBridge rule `chatgpt-aws-automation-events`;
@@ -127,7 +127,7 @@ GitHub OIDC proved the non-MCP cleanup path by creating and deleting a temporary
 
 AWS Core MCP independently tested deletion of the retained fixture:
 
-`s3://chatgpt-aws-automation-063884340510/mcp-guard/protected.txt`
+`s3://chatgpt-aws-automation-111122223333/mcp-guard/protected.txt`
 
 Result: **AccessDenied as designed**, with an explicit identity-policy deny.
 
@@ -137,7 +137,7 @@ AWS Core performed `HeadObject` before and after the denied delete. The object e
 
 After the successful workflow, AWS Core MCP independently verified:
 
-- caller: `arn:aws:iam::063884340510:user/devsecops`;
+- caller: `arn:aws:iam::111122223333:user/devsecops`;
 - ECR repository exists and contains **0 images**;
 - S3 public-access block: all four controls `true`;
 - S3 encryption: `AES256`;

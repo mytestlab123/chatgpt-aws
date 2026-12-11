@@ -35,7 +35,7 @@ The current AWS Core IAM user has a narrow explicit deny:
 {
   "Effect": "Deny",
   "Action": "codebuild:StartBuild",
-  "Resource": "arn:aws:codebuild:ap-southeast-1:063884340510:project/chatgpt-aws-oidc-mcp-smoke",
+  "Resource": "arn:aws:codebuild:ap-southeast-1:111122223333:project/chatgpt-aws-oidc-mcp-smoke",
   "Condition": {
     "Bool": {
       "aws:ViaAWSMCPService": "true"
@@ -58,7 +58,7 @@ AWS Core MCP created the dedicated lab resources and read them back.
 
 Verified caller:
 
-`arn:aws:iam::063884340510:user/devsecops`
+`arn:aws:iam::111122223333:user/devsecops`
 
 The first CodeBuild `CreateProject` attempt returned `CodeBuild is not authorized to perform: sts:AssumeRole` immediately after the service role was created. The trust policy was correct. After a short IAM propagation delay and retry, project creation succeeded. Keep this IAM eventual-consistency behavior in mind for automated bootstrap flows.
 
@@ -111,7 +111,7 @@ No static AWS access key or GitHub secret was required.
 
 After the main workflow completed, AWS Core MCP independently verified:
 
-- caller remains `arn:aws:iam::063884340510:user/devsecops`;
+- caller remains `arn:aws:iam::111122223333:user/devsecops`;
 - dedicated OIDC role trust is restricted to the repository PR/main subjects;
 - OIDC role permissions are limited to `StartBuild`, `BatchGetBuilds`, and `BatchGetProjects` for the single project ARN;
 - CodeBuild service role trust includes `codebuild.amazonaws.com`, `aws:SourceAccount`, and the exact project ARN;
